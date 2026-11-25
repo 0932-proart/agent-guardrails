@@ -1,0 +1,8 @@
+{
+  "_说明": "把这个文件复制成 guard.json，改成你自己的 label 与产物路径（支持 ~）。没有产物的任务不用列——列了才有『跑了但产物没跟上』这一档判定。",
+  "artifacts": {
+    "com.example.nightly-backup": ["~/Backups/nightly", "dir"],
+    "com.example.metrics-scan": ["~/Library/Logs/metrics.csv", "file"],
+    "com.example.weekly-report": ["~/Documents/reports/latest.pdf", "file"]
+  }
+}
