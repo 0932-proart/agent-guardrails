@@ -158,11 +158,22 @@ def _run_time(match):
 
 
 def find_logs(task, log_dir, pattern):
-    """返回 (可用列表[(dt, path)], 被跳过的文件名列表)。"""
-    rx = _pattern_regex(pattern)
+    """返回 (可用列表[(dt, path)], 被跳过的文件名列表)。
+
+    两种取时间的方式：
+    - 文件名带 `{date}`/`{time}`：从名字里解析（默认，也最可信）。
+    - 固定文件名（如 `dossier.log`）：没有占位符时，用文件的 mtime 当时间。
+      真实任务里「一个日志文件一直追加」很常见，不认它就只能永远 LOG_UNREADABLE。
+    """
     usable, skipped = [], []
     if not os.path.isdir(log_dir):
         return usable, skipped
+    if "{date}" not in pattern and "{time}" not in pattern:
+        path = os.path.join(log_dir, pattern.replace("{task}", task["name"]))
+        if os.path.isfile(path):
+            usable.append((dt.datetime.fromtimestamp(os.path.getmtime(path)), path))
+        return usable, skipped
+    rx = _pattern_regex(pattern)
     for name in sorted(os.listdir(log_dir)):
         m = rx.match(name)
         if not m:

@@ -187,6 +187,10 @@ python3 guard/sentinel_check.py selftest      # 九态自检，不碰你的目�
 
 `log_dir` 相对配置文件所在目录解析；`timezone` 填任务写时间用的那个钟（`local` / `UTC` / `+08:00` / `Asia/Shanghai`）。
 
+`log_pattern` 带 `{task}`/`{date}`/`{time}` 时，时间从文件名解析（最可信）；
+不带这些占位符时（比如 `"log_pattern": "dossier.log"`，一个文件一直追加），就用文件 mtime 当时间。
+真实任务两种都有，别为了迁就工具去改日志命名。
+
 ## 跟已有的几个工具什么关系
 
 心跳看守这件事别人已经做得更细，这个脚本不假装首创，只说清分工：
