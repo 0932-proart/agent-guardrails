@@ -1,4 +1,6 @@
-# timer-audit
+# agent-guardrails
+
+给 agent 时代留的几个看守脚本。第一个是 **timer-audit**：它不问「任务还在不在跑」，只问「它最近干成了什么」。
 
 你的 Mac 上装了一堆定时任务：备份、巡检、抓数据、给 agent 发心跳。
 `launchctl list` 会告诉你它们「装了、没崩」。它不会告诉你**它们跑起来有没有用**。
@@ -33,8 +35,8 @@
 一个文件，没有依赖，只用 Python 标准库（macOS 自带的 python3 就够）：
 
 ```bash
-git clone https://github.com/<you>/timer-audit.git
-cd timer-audit && python3 guard/timer_audit.py
+git clone https://github.com/0932-proart/agent-guardrails.git
+cd agent-guardrails && python3 guard/timer_audit.py
 ```
 
 不想 clone 也行：把 `guard/timer_audit.py` 单独拷走，`python3 timer_audit.py` 即可。它只读 plist 与日志，不写任何东西。
