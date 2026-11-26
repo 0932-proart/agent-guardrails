@@ -1,0 +1,35 @@
+{
+  "log_dir": "logs",
+  "log_pattern": "{task}_{date}-{time}.log",
+  "timezone": "local",
+  "tasks": [
+    {
+      "name": "nightly-backup",
+      "max_age_hours": 30,
+      "sentinel": "NIGHTLY_BACKUP_OK",
+      "start_sentinel": "NIGHTLY_BACKUP_START",
+      "max_runtime_hours": 3,
+      "failure_sentinel": "NIGHTLY_BACKUP_FAIL",
+      "failure_patterns": ["Traceback \\(most recent call last\\)", ".*API Error: 401"],
+      "artefact": {
+        "path": "state/backups.jsonl",
+        "format": "jsonl",
+        "timestamp_field": "ts",
+        "match": {"job": "^nightly-backup$"}
+      }
+    },
+    {
+      "name": "weekly-audit",
+      "max_age_hours": 192,
+      "sentinel": "WEEKLY_AUDIT_OK",
+      "artefact": {"path": "state/findings.jsonl", "format": "jsonl",
+                   "timestamp_field": "ts", "match": {"source": "^weekly-audit-"}}
+    },
+    {
+      "name": "on-demand-cleanup",
+      "max_age_hours": 720,
+      "sentinel": "CLEANUP_OK",
+      "manual": true
+    }
+  ]
+}
